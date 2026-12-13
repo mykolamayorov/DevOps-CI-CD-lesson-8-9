@@ -1,0 +1,21 @@
+{{- range .Values.applications }}
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ .name }}
+  namespace: argocd
+spec:
+  project: {{ .project }}
+  source:
+    repoURL: {{ .repoURL | quote }}
+    targetRevision: {{ .targetRevision | quote }}
+    path: {{ .path | quote }}
+    helm:
+      releaseName: {{ .name }}
+  destination:
+    server: {{ .destination.server | quote }}
+    namespace: {{ .destination.namespace }}
+  syncPolicy:
+    {{- toYaml .syncPolicy | nindent 4 }}
+---
+{{- end }}

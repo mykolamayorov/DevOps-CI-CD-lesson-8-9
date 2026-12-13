@@ -1,0 +1,6 @@
+apiVersion: v2
+name: argocd-applications
+description: Helm chart for managing Argo CD Applications
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
