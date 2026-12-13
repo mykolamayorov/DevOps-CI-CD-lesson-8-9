@@ -25,7 +25,7 @@ spec:
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: django-secret
+                  name: django-app-secret
                   key: POSTGRES_PASSWORD
           volumeMounts:
             - name: postgres-data
